@@ -3,3 +3,20 @@ scripts/venv/
 .obsidian/
 __pycache__/
 *.pyc
+
+# Generated agent output — keep each folder's own README (documents the
+# convention) but not the actual generated artifacts.
+content/course-promo/output/*
+!content/course-promo/output/README.md
+content/film-scanning/output/*
+!content/film-scanning/output/README.md
+content/shutterspacex/output/*
+!content/shutterspacex/output/README.md
+english-course/output/*
+!english-course/output/README.md
+!english-course/output/summary
+english-course/output/summary/*
+!english-course/output/summary/README.md
+Learning/output/**
+Meeting-report/reports/
+Meeting-report/sources/
