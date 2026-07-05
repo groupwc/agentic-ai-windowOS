@@ -1,0 +1,5 @@
+scripts/venv/
+.DS_Store
+.obsidian/
+__pycache__/
+*.pyc
