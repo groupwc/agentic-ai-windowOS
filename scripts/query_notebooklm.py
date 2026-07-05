@@ -15,13 +15,16 @@ VENV_NOTEBOOKLM = "/Users/groupwc/Desktop/Agentic AI/scripts/venv/bin/notebooklm
 def list_notebooks():
     """แสดงรายการ notebook ทั้งหมด"""
     result = subprocess.run(
-        [VENV_NOTEBOOKLM, "list", "--quiet"],
+        [VENV_NOTEBOOKLM, "list", "--json"],
         capture_output=True, text=True
     )
-    print(result.stdout)
     if result.returncode != 0:
         print(f"ERROR: {result.stderr}", file=sys.stderr)
         sys.exit(1)
+
+    data = json.loads(result.stdout)
+    for nb in data["notebooks"]:
+        print(f"{nb['id'][:6]}  {nb['title']}")
 
 
 def ask_notebook(notebook_id: str, question: str):

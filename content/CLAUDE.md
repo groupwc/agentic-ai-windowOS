@@ -50,6 +50,16 @@ Platform-specific formatting is handled by the `platform-formatter` skill.
 | `platform-formatter` | Formats approved content for each target platform |
 | `hashtag-generator` | Generates relevant hashtags per platform and content type |
 
+## Output Folder
+
+| Service | บันทึกที่ |
+|---|---|
+| Film scanning | `film-scanning/output/` |
+| Shutterspacex | `shutterspacex/output/` |
+| Course promo | `course-promo/output/` |
+
+ทุก agent ที่สร้าง content draft ต้องบันทึกไฟล์ลง output folder ของ service ตัวเองเสมอ หลังผ่าน `content-reviewer` แล้ว
+
 ## Shared Content Rules
 
 - Never fabricate statistics, testimonials, or results — use only information provided by the user
