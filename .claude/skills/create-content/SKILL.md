@@ -1,12 +1,6 @@
 ---
 name: create-content
-description: Skill สำหรับเริ่ม content creation pipeline — เก็บข้อมูลให้ครบก่อนส่งต่อ content-planner เพื่อให้ pipeline วิ่งจนจบโดยไม่ต้องหยุดกลางทาง
-role: skill
-inputs: |
-  - คำสั่งจาก user: /create-content
-outputs: |
-  - Task brief ที่สมบูรณ์ส่งเข้า content-planner เพื่อเริ่ม pipeline
-connects_to: content-planner
+description: เริ่ม content creation pipeline — ถามข้อมูลให้ครบแล้วส่งต่อ content-planner (service → platform → goal → topic)
 ---
 
 # create-content — Content Creation Entry Point

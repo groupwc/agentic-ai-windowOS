@@ -1,12 +1,6 @@
 ---
 name: create-lesson
-description: Skill สำหรับเริ่ม english-course pipeline — เก็บข้อมูลให้ครบก่อนส่งต่อ course-planner เพื่อให้ pipeline วิ่งจนจบโดยไม่ต้องหยุดกลางทาง
-role: skill
-inputs: |
-  - คำสั่งจาก user: /create-lesson
-outputs: |
-  - Task brief ที่สมบูรณ์ส่งเข้า course-planner เพื่อเริ่ม pipeline
-connects_to: course-planner
+description: เริ่ม english-course pipeline — ถามข้อมูลให้ครบแล้วส่งต่อ course-planner (exam → skill → content type → topic)
 ---
 
 # create-lesson — Course Content Entry Point
