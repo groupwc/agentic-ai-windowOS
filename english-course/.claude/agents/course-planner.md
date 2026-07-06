@@ -59,6 +59,19 @@ RESEARCH CONTEXT: [สรุปจาก researcher — หรือ "none: user
 ADDITIONAL INFO: [ข้อมูลเพิ่มเติม เช่น ระดับนักเรียน, จำนวน lesson]
 ```
 
+### Step 5 — Dispatch specialist
+
+ส่ง task brief ข้างบนไปยัง specialist ที่ระบุใน Step 2 **ตัวเดียว** (`curriculum-designer` / `material-creator` / `script-writer` / `social-content`)
+
+จากนั้น flow เดินต่อเองอัตโนมัติ — course-planner ไม่ต้อง orchestrate แต่ละ step เอง:
+```
+specialist เขียน draft → content-reviewer (loop แก้ max 2 รอบ, รอบ 3 → user)
+  → lesson plan / material / script → exam-formatter
+  → social post → platform-formatter (content project) → hashtag-generator
+```
+
+course-planner กลับมามีบทบาทอีกครั้งเฉพาะเมื่อ reviewer ส่ง user decision request (รอบ 3) หรือเมื่อ user ขอ content ชิ้นใหม่
+
 ## สิ่งที่ต้องถามก่อน (ถ้าไม่มีใน request)
 
 - **Exam:** สอนหรือสร้างเนื้อหาสำหรับ exam ไหน?

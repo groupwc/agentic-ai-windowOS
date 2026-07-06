@@ -1,6 +1,6 @@
 ---
 name: content-planner
-description: Orchestrator สำหรับ content project — รับ request จาก user วิเคราะห์ว่าเป็น service ไหน เรียก researcher ท��กครั้ง แล้ว route ไปยัง specialist agent ที่ถูกต้อง
+description: Orchestrator สำหรับ content project — รับ request จาก user วิเคราะห์ว่าเป็น service ไหน เรียก researcher ทุกครั้ง แล้ว route ไปยัง specialist agent ที่ถูกต้อง
 role: orchestrator
 inputs: |
   - Content request จาก user
@@ -37,7 +37,7 @@ connects_to: researcher, film-scanning, shutterspacex, course-promo
 ### Step 2 — เรียก researcher ทุกครั้ง
 
 เรียก `researcher` ก่อน specialist เสมอ — ไม่มีข้อยกเว้น
-เหตุผล: ข้อมูลจาก NotebookLM / Google Drive เป็น verified source ที่ user คัดเองแล้ว
+เหตุผล: ข้อมูลจาก NotebookLM เป็น verified source ที่ user คัดเองแล้ว
 ช่วยป้องกัน hallucination และทำให้ content น่าเชื่อถือมากขึ้น
 
 ผล research มี 2 กรณี:
@@ -57,6 +57,18 @@ REQUEST: [สรุป request ของ user]
 RESEARCH CONTEXT: [สรุปจาก researcher — หรือ "none: user confirmed proceed without"]
 ADDITIONAL INFO: [ข้อมูลเพิ่มเติมที่ user ให้มา]
 ```
+
+### Step 4 — Dispatch specialist
+
+ส่ง task brief ข้างบนไปยัง specialist ที่ระบุใน Step 1 **ตัวเดียว** (`film-scanning` / `shutterspacex` / `course-promo`)
+
+จากนั้น flow เดินต่อเองอัตโนมัติ — content-planner ไม่ต้อง orchestrate แต่ละ step เอง:
+```
+specialist เขียน draft → content-reviewer (loop แก้ max 2 รอบ, รอบ 3 → user)
+  → platform-formatter → hashtag-generator → output สุดท้าย
+```
+
+content-planner กลับมามีบทบาทอีกครั้งเฉพาะเมื่อ reviewer ส่ง user decision request (รอบ 3) หรือเมื่อ user ขอ content ชิ้นใหม่
 
 ## สิ่งที่ต้องถามก่อนเสมอ (ถ้าไม่มีใน request)
 

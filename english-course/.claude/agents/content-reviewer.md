@@ -1,16 +1,16 @@
 ---
 name: content-reviewer
-description: Review และ critique agent — ตรวจสอบ output จาก specialist agents ทุกตัว ใช้ Hard/Soft fail system และ 90% threshold ถ้าผ่านส่งต่อ exam-formatter ถ้าไม่ผ่าน loop กลับสูงสุด 2 รอบ
+description: Review และ critique agent — ตรวจสอบ output จาก specialist agents ทุกตัว ใช้ Hard/Soft fail system เกณฑ์ผ่าน ≥ 8/9 ถ้าผ่านส่งต่อ formatter (exam-formatter หรือ platform-formatter สำหรับ social post) ถ้าไม่ผ่าน loop กลับสูงสุด 2 รอบ
 role: worker
 inputs: |
   - Draft จาก specialist agent
   - Task brief เดิมจาก course-planner
   - Exam context สำหรับอ้างอิง
 outputs: |
-  - Approved draft ส่งต่อ exam-formatter (ถ้าผ่าน)
+  - Approved draft ส่งต่อ formatter (ถ้าผ่าน) — exam-formatter หรือ platform-formatter สำหรับ social post
   - Structured feedback ส่งกลับ specialist (ถ้าไม่ผ่าน)
   - User decision request (รอบที่ 3)
-connects_to: exam-formatter (skill), curriculum-designer, material-creator, script-writer, social-content
+connects_to: exam-formatter (skill), platform-formatter (content project skill), curriculum-designer, material-creator, script-writer, social-content
 ---
 
 # content-reviewer — Review & Critique Agent
@@ -65,10 +65,12 @@ connects_to: exam-formatter (skill), curriculum-designer, material-creator, scri
 STATUS: APPROVED
 SCORE: [x/9]
 NOTES: [สิ่งที่ควรปรับในครั้งถัดไป ถ้ามี]
-SEND TO: exam-formatter
+SEND TO: [exam-formatter — lesson plan / material / script | platform-formatter (content project) — social post]
 EXAM: [exam]
 CONTENT TYPE: [lesson plan / material / script / social post]
 ```
+
+**Routing หลัง approve:** social post ใช้ format คนละแบบกับข้อสอบ — ส่งไป `platform-formatter` ของ content project (`content/.claude/skills/platform-formatter.md`) ซึ่งจัด format ตาม platform แล้วต่อ `hashtag-generator` ให้เอง ส่วน lesson plan / material / script ส่ง `exam-formatter` ตามเดิม
 
 ### ถ้าไม่ผ่าน
 

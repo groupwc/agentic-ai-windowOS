@@ -81,6 +81,16 @@ Social media posts ไม่ต้องผ่าน exam-formatter สำหร
 
 ---
 
+## บันทึกผลลัพธ์สุดท้าย (save)
+
+เป็น step ปิดท้ายของ pipeline สำหรับงาน lesson plan / material / script — หลัง format ตาม exam spec เสร็จ **ต้องบันทึกเป็นไฟล์ .md ลง `english-course/output/`** ก่อนส่งให้ user
+
+ตั้งชื่อไฟล์: `YYYY-MM-DD-<exam>-<skill>-<content-type>.md` (วันที่จริง)
+ไฟล์รวม metadata (exam, skill, content type, date, source) + เนื้อหาที่ format แล้ว
+แล้วแจ้ง path ให้ user ทราบ
+
+(social post ไม่ผ่าน exam-formatter — จะถูก platform-formatter → hashtag-generator บันทึกลง `english-course/output/` แทน)
+
 ## กฎสำคัญ
 
 - ห้ามเปลี่ยน content — ปรับเฉพาะ format และ labels

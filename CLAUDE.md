@@ -77,7 +77,13 @@ Always present results for review before treating the task as final. The user wi
 
 ## Agent File Convention
 
-ไฟล์ทุกตัวใน `.claude/agents/` และ `.claude/skills/` ต้องมี YAML frontmatter ครบดังนี้:
+มีไฟล์ 2 ประเภทที่ frontmatter ต่างกัน — ต้องเลือกให้ถูกประเภท
+
+### ประเภท 1 — Agent files + Skill เอกสารอ้างอิง (frontmatter เต็ม)
+
+ใช้กับ: ไฟล์ทุกตัวใน `.claude/agents/` และ skill ที่เป็น "เอกสารอ้างอิงให้ agent อ่าน" (เช่น `exam-formatter`, `platform-formatter`, `hashtag-generator`)
+
+ต้องมี YAML frontmatter ครบดังนี้:
 
 ```yaml
 ---
@@ -89,6 +95,21 @@ outputs: อธิบาย output ที่ส่งออก
 connects_to: ชื่อ agent ถัดไป หรือ "Main Claude"
 ---
 ```
+
+### ประเภท 2 — Entry-point skills (frontmatter สั้น)
+
+ใช้กับ: skill ที่ผู้ใช้เรียกด้วยคำสั่ง `/` (เช่น `create-content`, `create-lesson`, `learning`, `meeting-pipeline`) — เป็น Claude Code native skill ที่ระบบ harness ต้องการแค่ 2 ช่อง
+
+```yaml
+---
+name: ชื่อ-skill
+description: อธิบายสั้นว่าทำอะไร (ระบบใช้ description นี้ตัดสินใจว่าจะเรียก skill นี้เมื่อไหร่)
+---
+```
+
+ห้ามใส่ `role` / `inputs` / `outputs` / `connects_to` ใน entry-point skill — เก็บให้สั้นตาม native format
+
+---
 
 แต่ละโปรเจกต์ที่มี agent ต้องมีไฟล์ `README.md` ที่ root เป็น Map of Content รวม agent ทั้งหมด พร้อม flow และความสัมพันธ์
 

@@ -37,7 +37,7 @@ User Input
     │
     ├── (if research needed)
     │       ▼
-    │   [researcher] ──→ Google Drive / NotebookLM
+    │   [researcher] ──→ NotebookLM (notebook + attachments + web)
     │       │
     │       ▼ research context
     │
@@ -56,6 +56,9 @@ User Input
      Loop back   [platform-formatter] ← skill
      to specialist      │
                         ▼
+                 [hashtag-generator] ← skill (ปิดท้าย: เติม hashtag ตรงเนื้อหา)
+                        │
+                        ▼
                     Final Output
                  (FB / IG / TikTok / X / YouTube)
 ```
@@ -67,7 +70,7 @@ User Input
 | Agent | Role | Input | Output |
 |---|---|---|---|
 | `content-planner` | Orchestrator — reads request, decides which specialist + whether research is needed | User request | Routed task to specialist |
-| `researcher` | Pulls context from Google Drive / NotebookLM | Topic or keyword | Research summary |
+| `researcher` | Pulls context 3-tier: notebook → attached files → web supplement | Topic or keyword | Research summary |
 | `film-scanning` | Writes content for film scanning service | Brief + optional research | Draft content |
 | `shutterspacex` | Writes content for Shutterspacex photography | Brief + optional research | Draft content |
 | `course-promo` | Writes content promoting English courses | Brief + optional research | Draft content |
@@ -77,8 +80,8 @@ User Input
 
 | Skill | Input | Output |
 |---|---|---|
-| `platform-formatter` | Approved draft + target platform | Platform-ready post (length, format, line breaks) |
-| `hashtag-generator` | Content topic + platform | Hashtag set optimized per platform |
+| `platform-formatter` | Approved draft + target platform | Platform-ready post → hands off to `hashtag-generator` |
+| `hashtag-generator` | Formatted post + platform (final step) | Post with content-matched hashtags → saves .md to `<service>/output/` → Final Output |
 
 ---
 

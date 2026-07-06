@@ -1,9 +1,9 @@
 ---
 name: hashtag-generator
-description: Skill สำหรับสร้าง hashtag set ที่เหมาะสมตาม platform และ content type — ผสมระหว่าง broad, niche, และ Thai/English hashtag
+description: Skill ปิดท้าย flow — รับ content ที่ format แล้วจาก platform-formatter เติม hashtag ที่ตรงกับเนื้อหาและจำนวนตาม platform (ผสม broad, niche, Thai/English) ก่อนได้ output สุดท้าย
 role: skill
 inputs: |
-  - Content topic หรือ approved draft
+  - Content ที่ format แล้วจาก platform-formatter (หรือ approved draft + topic)
   - Service (film-scanning / shutterspacex / course-promo)
   - Platform เป้าหมาย
 outputs: |
@@ -13,6 +13,11 @@ connects_to: Main Claude
 ---
 
 # hashtag-generator — Hashtag Generator Skill
+
+## เมื่อไหร่ที่รัน
+
+รันเป็น **ขั้นตอนสุดท้าย** ของ content pipeline — หลัง `platform-formatter` จัด format เสร็จทุก platform แล้ว
+รับ content ที่ format แล้วมาอ่าน แล้วเลือก hashtag ให้ตรงกับเนื้อหาจริงของ post นั้น (ไม่ใช่แค่ตาม service แบบ generic) จากนั้นแนบ hashtag เข้าท้าย content แต่ละ platform แล้วส่ง output สุดท้ายให้ user
 
 ## จำนวน Hashtag ตาม Platform
 
@@ -78,9 +83,23 @@ Thai:     #เรียนภาษาอังกฤษ #ฝึกภาษา�
 
 ---
 
+## บันทึกผลลัพธ์สุดท้าย (save)
+
+เป็น step ปิดท้ายของ pipeline — หลังแนบ hashtag เสร็จ **ต้องบันทึก output สุดท้ายเป็นไฟล์ .md** ก่อนส่งให้ user ดูจาก brief ว่ามาจาก project ไหนเพื่อเลือกโฟลเดอร์:
+
+| ต้นทาง (ดูจาก brief) | บันทึกที่ |
+|---|---|
+| content project (brief มี `SERVICE`) | `content/<service>/output/` |
+| english-course social post (brief มี `EXAM`) | `english-course/output/` |
+
+ตั้งชื่อไฟล์: `YYYY-MM-DD-<platform>-<topic-slug>.md` (วันที่จริง)
+ไฟล์รวม: metadata (exam/service, platform, date, sources) + content ที่ format แล้ว + hashtag set
+แล้วแจ้ง path ให้ user ทราบ
+
 ## กฎสำคัญ
 
 - อัปเดต hashtag sets เมื่อมีชื่อ brand หรือ campaign ใหม่
 - ถ้า user มี brand hashtag เฉพาะให้ใส่เพิ่มในทุก set
 - ห้ามใช้ hashtag ที่ไม่เกี่ยวข้องกับ content เพื่อเพิ่ม reach
+- เลือก hashtag ให้ตรงกับเนื้อหาจริงของ post — อ่าน content ที่ format แล้วก่อนเลือก ไม่ใช่หยิบ set สำเร็จรูปมาแปะทั้งชุด
 - TikTok และ X ให้เลือก hashtag ที่ trending ในช่วงนั้นด้วย ถ้าทราบ

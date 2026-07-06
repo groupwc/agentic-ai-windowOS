@@ -43,10 +43,10 @@ notebooklm create "Learning - <หัวข้อหลัก>"
 
 ```bash
 notebooklm use <notebook_id>
-notebooklm source add-research "<หัวข้อย่อย + คำค้นที่เจาะจง>" --mode deep --cited-only
+notebooklm source add-research "<หัวข้อย่อย + คำค้นที่เจาะจง>" --mode deep --import-all --cited-only
 ```
 
-ใช้ `--mode deep` เสมอเพื่อความละเอียด (ใช้เวลานานกว่า fast ปกติ) และ `--cited-only` เพื่อดึงเฉพาะแหล่งที่ถูกอ้างอิงจริงในคำตอบ ไม่ใช่ทุกผลลัพธ์ที่เจอ
+ใช้ `--mode deep` เสมอเพื่อความละเอียด (ใช้เวลานานกว่า fast ปกติ) และ `--import-all --cited-only` เพื่อดึงเฉพาะแหล่งที่ถูกอ้างอิงจริง (`--cited-only` ต้องมากับ `--import-all` เสมอ — ถ้าไม่พบ cited URL ระบบจะ fallback ไป import ทุกแหล่ง ให้คัดกรองเองตามเกณฑ์ Step 3)
 
 ### Step 3 — ตรวจสอบความน่าเชื่อถือของแหล่งที่ได้
 

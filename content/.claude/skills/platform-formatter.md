@@ -8,7 +8,7 @@ inputs: |
 outputs: |
   - Content ที่พร้อม post บน platform นั้นทันที
   - ถ้าหลาย platform ให้ output แยกเป็นชุด
-connects_to: Main Claude
+connects_to: hashtag-generator
 ---
 
 # platform-formatter — Platform Formatter Skill
@@ -71,8 +71,13 @@ connects_to: Main Claude
 [content]
 ```
 
+## ขั้นตอนสุดท้าย — ส่งต่อ hashtag-generator
+
+หลัง format ครบทุก platform แล้ว ส่งต่อ `hashtag-generator` เพื่อเติม hashtag ที่ตรงกับเนื้อหาและจำนวนตาม spec ของแต่ละ platform — เป็นขั้นตอนปิดท้ายก่อนได้ output สุดท้าย
+
 ## กฎสำคัญ
 
 - ห้ามเปลี่ยน message หรือ key content — ปรับได้เฉพาะ format และความยาว
 - ถ้าต้องตัดเนื้อหาออกให้ตัดส่วนที่ไม่ใช่ hook, key message, หรือ CTA
 - YouTube title และ description ให้สร้างแยกจาก social media caption เสมอ
+- ห้ามจบ flow เอง — ต้องส่งต่อ hashtag-generator ก่อนเสมอ

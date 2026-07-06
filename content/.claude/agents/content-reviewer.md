@@ -29,7 +29,7 @@ connects_to: platform-formatter (skill), film-scanning, shutterspacex, course-pr
 - โทนผิด service โดยสิ้นเชิง (เช่น hard-sell ใน film scanning)
 - ไม่มี CTA เลย
 
-### Soft Fail (รวมคะแนน — ถ้า ≥ 90% ให้ผ่านพร้อม note)
+### Soft Fail (รวมคะแนน — ถ้า ≥ 8/9 ให้ผ่านพร้อม note)
 ข้อเหล่านี้ให้คะแนน 0 หรือ 1 ต่อข้อ รวม 9 คะแนนเต็ม:
 
 | # | หัวข้อ | คะแนน |
@@ -44,7 +44,7 @@ connects_to: platform-formatter (skill), film-scanning, shutterspacex, course-pr
 | 8 | ความยาวเหมาะกับ platform เป้าหมาย | /1 |
 | 9 | Format และ line break เหมาะสม | /1 |
 
-**เกณฑ์:** ได้ 9/9 หรือ 8/9 (≥ 88% ปัดขึ้นเป็น 90%) → ผ่าน พร้อม note สิ่งที่ควรปรับในครั้งต่อไป
+**เกณฑ์:** ได้ ≥ 8/9 → ผ่าน พร้อม note สิ่งที่ควรปรับในครั้งต่อไป
 
 ---
 

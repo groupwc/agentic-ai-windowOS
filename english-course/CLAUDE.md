@@ -29,7 +29,7 @@ dedicated CLAUDE.md. This file contains shared rules that apply to all exams.
 - The Official Cambridge Guide to IELTS Student's Book with Answers
 - Additional materials uploaded to NotebookLM as PDF
 
-All agents must use NotebookLM / Google Drive as primary source via `researcher` agent.
+All agents must use NotebookLM as primary source via `researcher` agent.
 Never fabricate exam questions, sample answers, or scoring criteria.
 
 ## Agent Overview
@@ -37,12 +37,13 @@ Never fabricate exam questions, sample answers, or scoring criteria.
 | Agent | Role | Connects to |
 |---|---|---|
 | `course-planner` | Orchestrator — routes request to specialist + always calls researcher first | Researcher, Specialists |
-| `researcher` | Pulls content from NotebookLM / Google Drive — asks user if not found | Specialist agents |
+| `researcher` | Pulls content 3-tier (notebook → attached files → web supplement) — asks user if not found | Specialist agents |
 | `curriculum-designer` | Creates lesson plans, course structure, learning objectives | `content-reviewer` |
 | `material-creator` | Creates exercises, worksheets, quizzes, reading passages | `content-reviewer` |
 | `script-writer` | Writes scripts for live sessions and outlines for recorded videos | `content-reviewer` |
 | `social-content` | Creates educational social media posts from course material | `content-reviewer` |
-| `content-reviewer` | Reviews all output — loops back max 2 rounds, 90% threshold | `exam-formatter` skill |
+| `content-reviewer` | Reviews all output — loops back max 2 rounds, ≥8/9 threshold | `exam-formatter` / `platform-formatter` (social post) |
+| `student-summary` | [USER-TRIGGERED] Converts teacher Markdown → student handout (HTML/PDF), saved to `output/summary/` — bypasses course-planner and content-reviewer | Main Claude |
 
 ## Skills Overview
 
@@ -52,13 +53,14 @@ Never fabricate exam questions, sample answers, or scoring criteria.
 
 ## Output Folder
 
-| Output type | บันทึกที่ |
-|---|---|
-| Lesson plans, materials, scripts (Markdown) | `output/` |
-| Student summaries (HTML / PDF) | `output/summary/` |
+| Output type | บันทึกที่ | ใครบันทึก (step ปิดท้าย) |
+|---|---|---|
+| Lesson plans, materials, scripts (Markdown) | `output/` | `exam-formatter` |
+| Social posts (Markdown) | `output/` | `hashtag-generator` (ผ่าน platform-formatter ของ content project) |
+| Student summaries (HTML / PDF) | `output/summary/` | `student-summary` |
 
-ทุก agent ที่สร้าง output ต้องบันทึกไฟล์ลง `output/` เสมอ
-`student-summary` agent บันทึกลง `output/summary/` เท่านั้น
+deliverable สุดท้ายบันทึกโดย **step ปิดท้าย (formatter)** ไม่ใช่ specialist — specialist สร้าง draft แล้ว formatter save ตอนจบ
+`student-summary` (user-triggered) บันทึกลง `output/summary/` เท่านั้น
 
 ## Shared Rules
 

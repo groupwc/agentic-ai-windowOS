@@ -17,7 +17,7 @@ english-course/
 └── .claude/
     ├── agents/
     │   ├── course-planner.md        ← Orchestrator
-    │   ├── researcher.md            ← NotebookLM / Google Drive research
+    │   ├── researcher.md            ← NotebookLM research (notebook + attachments + web)
     │   ├── curriculum-designer.md   ← Lesson plans, course structure
     │   ├── material-creator.md      ← Exercises, worksheets, quizzes
     │   ├── script-writer.md         ← Live session scripts, video outlines
@@ -37,12 +37,15 @@ User Input
     │
     ▼
 [course-planner]  ← Orchestrator
-    │ always
+    │ (1) always call researcher first
     ▼
-[researcher] ──→ NotebookLM / Google Drive
+[researcher] ──→ NotebookLM (notebook + attachments + web)
     │
-    ├── พบข้อมูล → ส่ง context ต่อ
-    └── ไม่พบ → ถาม user (3 ตัวเลือก)
+    ├── พบข้อมูล → ส่ง research context กลับ course-planner
+    └── ไม่พบ → ถาม user
+    │
+    ▼
+[course-planner]  ← (2) แนบ context เข้า brief แล้ว dispatch specialist ที่ตรงงาน
     │
     ├──→ [curriculum-designer]   ← lesson plans, objectives
     ├──→ [material-creator]      ← exercises, worksheets, quizzes
@@ -56,10 +59,11 @@ User Input
         │           │
      Issues      Approved (≥8/9)
         │           │
-     Loop back   [exam-formatter] ← skill
-     (max 2x)        │
-                     ▼
-                Final Output
+     Loop back      ├── social post → [platform-formatter] (content project)
+     (max 2x)       └── อื่นๆ ──────→ [exam-formatter]
+                          │
+                          ▼
+                    Final Output
 ```
 
 ---
@@ -86,13 +90,13 @@ User Input
 
 ## Output Format & Save Location
 
-| Agent | Format | บันทึกที่ |
-|---|---|---|
-| curriculum-designer | Markdown (.md) | `output/` |
-| material-creator | Markdown (.md) | `output/` |
-| script-writer | Markdown (.md) | `output/` |
-| social-content | Text (ใน chat) | — |
-| student-summary | HTML → PDF | `output/summary/` |
+deliverable สุดท้ายถูกบันทึกโดย **step ปิดท้าย (formatter)** ไม่ใช่ specialist — specialist สร้าง draft ระหว่างทาง แล้ว formatter เป็นคน save ตอนจบ
+
+| Content type | Format | บันทึกที่ | ใครบันทึก (step จบ) |
+|---|---|---|---|
+| lesson plan / material / script | Markdown (.md) | `output/` | `exam-formatter` |
+| social post | Markdown (.md) | `output/` | `hashtag-generator` (ผ่าน platform-formatter) |
+| student summary (user-triggered) | HTML → PDF | `output/summary/` | `student-summary` |
 
 ## User-Triggered Flow (แยกจาก main flow)
 

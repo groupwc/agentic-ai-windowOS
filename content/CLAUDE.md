@@ -37,7 +37,7 @@ Platform-specific formatting is handled by the `platform-formatter` skill.
 | Agent | Role | Connects to |
 |---|---|---|
 | `content-planner` | Orchestrator — receives input, routes to correct specialist | Specialist agents |
-| `researcher` | Pulls research context from Google Drive / NotebookLM | Specialist agents |
+| `researcher` | Pulls research context 3-tier (notebook → attached files → web supplement) | Specialist agents |
 | `film-scanning` | Writes content for film scanning service | `content-reviewer` |
 | `shutterspacex` | Writes content for Shutterspacex photography + café review shoots | `content-reviewer` |
 | `course-promo` | Writes content promoting English courses | `content-reviewer` |
@@ -58,7 +58,7 @@ Platform-specific formatting is handled by the `platform-formatter` skill.
 | Shutterspacex | `shutterspacex/output/` |
 | Course promo | `course-promo/output/` |
 
-ทุก agent ที่สร้าง content draft ต้องบันทึกไฟล์ลง output folder ของ service ตัวเองเสมอ หลังผ่าน `content-reviewer` แล้ว
+deliverable สุดท้ายบันทึกโดย **step ปิดท้าย** — หลังผ่าน `content-reviewer` → `platform-formatter` → `hashtag-generator` แล้ว `hashtag-generator` เป็นคนบันทึกไฟล์ .md ลง output folder ของ service ตัวเอง (ชื่อไฟล์ `YYYY-MM-DD-<platform>-<topic-slug>.md`)
 
 ## Shared Content Rules
 
