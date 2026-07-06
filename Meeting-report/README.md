@@ -25,7 +25,7 @@ User
          ผู้ควบคุม-ประชุม รวมผล
                 │
                 ▼
-           Main Claude
+           Antigravity
            บันทึก local + Google Drive
 ```
 
@@ -33,7 +33,7 @@ User
 
 | Agent | Role | Inputs | Outputs | Connects To |
 |---|---|---|---|---|
-| ผู้ควบคุม-ประชุม | orchestrator | path ไฟล์รายงานประชุม | รายงานรวมจากทุก worker | Main Claude |
+| ผู้ควบคุม-ประชุม | orchestrator | path ไฟล์รายงานประชุม | รายงานรวมจากทุก worker | Antigravity |
 | คัดกรอง-ประชุม | worker | path ไฟล์รายงานประชุม | AGENDA sections ตามวาระ | วิเคราะห์-ประชุม |
 | วิเคราะห์-ประชุม | worker | output คัดกรอง + path ไฟล์ | RESOLUTIONS, KEY_INSIGHTS, UNRESOLVED | วางแผน-ประชุม |
 | วางแผน-ประชุม | worker | output คัดกรอง + วิเคราะห์ | ACTION_PLAN, PENDING_DECISIONS, RISK_FLAGS | ผู้ควบคุม-ประชุม |
@@ -48,8 +48,8 @@ User
 
 | ไฟล์/Folder | ความหมาย |
 |---|---|
-| `.claude/agents/` | agent ทั้งหมด |
-| `.claude/skills/meeting-pipeline/` | entry point สำหรับ user |
+| `.gemini/agents/` | agent ทั้งหมด |
+| `.gemini/skills/meeting-pipeline/` | entry point สำหรับ user |
 | `reports/` | output HTML บันทึกที่นี่ |
 | `sources/` | วางไฟล์รายงานประชุมต้นฉบับที่นี่ |
-| `CLAUDE.md` | กฎและโครงสร้างของโปรเจกต์นี้ |
+| `AGENTS.md` | กฎและโครงสร้างของโปรเจกต์นี้ |

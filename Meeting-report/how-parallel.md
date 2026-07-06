@@ -7,7 +7,7 @@
 ## ภาพรวม flow
 
 ```
-Main Claude
+Antigravity
     │
     ▼
 SKILL.md (trigger)
@@ -29,18 +29,18 @@ SKILL.md (trigger)
                   หัวหน้างาน รวมผล
                          │
                          ▼
-                   Main Claude
+                   Antigravity
 ```
 
 ---
 
 ## ขั้นที่ 1 — สร้าง Folder และไฟล์
 
-ไฟล์ทั้งหมดต้องอยู่ใน `.claude/` — Claude Code จะ discover อัตโนมัติ ย้ายไปที่อื่นไม่ได้
+ไฟล์ทั้งหมดต้องอยู่ใน `.gemini/` — Antigravity จะ discover อัตโนมัติ ย้ายไปที่อื่นไม่ได้
 
 ```
 your-project/
-├── .claude/
+├── .gemini/
 │   ├── agents/
 │   │   ├── หัวหน้างาน.md    ← orchestrator
 │   │   ├── แกะ.md           ← worker 1
@@ -53,7 +53,7 @@ your-project/
     └── meeting-2026-06-13.md  ← ไฟล์รายงานประชุมดิบ
 ```
 
-> **หมายเหตุ:** ไม่ต้องมี `CLAUDE.md` ก็ทำงานได้ แต่ถ้าต้องการกำหนด tone หรือกฎกลาง ให้ใส่ใน `CLAUDE.md` ที่ root ได้
+> **หมายเหตุ:** ไม่ต้องมี `AGENTS.md` ก็ทำงานได้ แต่ถ้าต้องการกำหนด tone หรือกฎกลาง ให้ใส่ใน `AGENTS.md` ที่ root ได้
 
 ---
 
@@ -166,7 +166,7 @@ description: Orchestrator — รับ path ไฟล์รายงานป�
 
 ## หน้าที่
 
-รับ path ไฟล์รายงานประชุม → dispatch ทีม 3 คนพร้อมกัน → รวม output กลับให้ Main Claude
+รับ path ไฟล์รายงานประชุม → dispatch ทีม 3 คนพร้อมกัน → รวม output กลับให้ Antigravity
 
 ห้าม synthesize หรือแก้ไข output ของ worker — return ตามที่ได้รับ
 
@@ -203,7 +203,7 @@ Return structured sections ตาม output format ของคุณ
 
 ---
 
-## Output ที่ return กลับ Main Claude
+## Output ที่ return กลับ Antigravity
 
 ```
 === รายงานการประชุม: <ชื่อไฟล์> ===
@@ -264,11 +264,11 @@ description: ใช้เมื่อ user ส่งไฟล์รายงา�
 
 | ไฟล์ | Path | บทบาท |
 |------|------|--------|
-| `SKILL.md` | `.claude/skills/meeting-brief/SKILL.md` | Entry point |
-| `หัวหน้างาน.md` | `.claude/agents/หัวหน้างาน.md` | Orchestrator |
-| `แกะ.md` | `.claude/agents/แกะ.md` | Worker 1 |
-| `สรุป.md` | `.claude/agents/สรุป.md` | Worker 2 |
-| `แผน.md` | `.claude/agents/แผน.md` | Worker 3 |
+| `SKILL.md` | `.gemini/skills/meeting-brief/SKILL.md` | Entry point |
+| `หัวหน้างาน.md` | `.gemini/agents/หัวหน้างาน.md` | Orchestrator |
+| `แกะ.md` | `.gemini/agents/แกะ.md` | Worker 1 |
+| `สรุป.md` | `.gemini/agents/สรุป.md` | Worker 2 |
+| `แผน.md` | `.gemini/agents/แผน.md` | Worker 3 |
 
 **จำนวนไฟล์ที่ต้องสร้าง: 5 ไฟล์**
 

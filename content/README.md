@@ -4,15 +4,15 @@
 
 ```
 content/
-├── CLAUDE.md                        ← Shared rules (platforms, brand voice, global rules)
+├── AGENTS.md                        ← Shared rules (platforms, brand voice, global rules)
 ├── README.md                        ← This file
 ├── film-scanning/
-│   └── CLAUDE.md                    ← Film scanning tone, audience, goals
+│   └── AGENTS.md                    ← Film scanning tone, audience, goals
 ├── shutterspacex/
-│   └── CLAUDE.md                    ← Shutterspacex photography tone, audience, goals
+│   └── AGENTS.md                    ← Shutterspacex photography tone, audience, goals
 ├── course-promo/
-│   └── CLAUDE.md                    ← English course tone, audience, goals
-└── .claude/
+│   └── AGENTS.md                    ← English course tone, audience, goals
+└── .gemini/
     ├── agents/
     │   ├── content-planner.md       ← Orchestrator
     │   ├── researcher.md            ← Research agent
@@ -87,11 +87,11 @@ User Input
 
 ## Service → Agent Map
 
-| Service | Specialist Agent | Subfolder CLAUDE.md |
+| Service | Specialist Agent | Subfolder AGENTS.md |
 |---|---|---|
-| Film Scanning | `film-scanning` | `film-scanning/CLAUDE.md` |
-| Shutterspacex Photography | `shutterspacex` | `shutterspacex/CLAUDE.md` |
-| English Course Promotion | `course-promo` | `course-promo/CLAUDE.md` |
+| Film Scanning | `film-scanning` | `film-scanning/AGENTS.md` |
+| Shutterspacex Photography | `shutterspacex` | `shutterspacex/AGENTS.md` |
+| English Course Promotion | `course-promo` | `course-promo/AGENTS.md` |
 
 ---
 

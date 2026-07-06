@@ -4,17 +4,17 @@
 
 ```
 english-course/
-├── CLAUDE.md                        ← Shared rules (exams, format, global rules)
+├── AGENTS.md                        ← Shared rules (exams, format, global rules)
 ├── README.md                        ← This file
 ├── ielts/
-│   └── CLAUDE.md                    ← IELTS skills, format, scoring, student weaknesses
+│   └── AGENTS.md                    ← IELTS skills, format, scoring, student weaknesses
 ├── toeic/
-│   └── CLAUDE.md                    ← TOEIC L&R skills, format, scoring
+│   └── AGENTS.md                    ← TOEIC L&R skills, format, scoring
 ├── toefl/
-│   └── CLAUDE.md                    ← TOEFL iBT skills, format, scoring
+│   └── AGENTS.md                    ← TOEFL iBT skills, format, scoring
 ├── cutep/
-│   └── CLAUDE.md                    ← CUTEP skills, format, scoring
-└── .claude/
+│   └── AGENTS.md                    ← CUTEP skills, format, scoring
+└── .gemini/
     ├── agents/
     │   ├── course-planner.md        ← Orchestrator
     │   ├── researcher.md            ← NotebookLM research (notebook + attachments + web)

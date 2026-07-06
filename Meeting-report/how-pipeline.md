@@ -7,7 +7,7 @@
 ## ภาพรวม flow
 
 ```
-Main Claude
+Antigravity
     │
     ▼
 SKILL.md (trigger)
@@ -33,7 +33,7 @@ SKILL.md (trigger)
 หัวหน้างาน รวมผลทั้งหมด ◄─────────────────────┘
     │
     ▼
-Main Claude
+Antigravity
 ```
 
 ---
@@ -44,7 +44,7 @@ Main Claude
 
 ```
 your-project/
-├── .claude/
+├── .gemini/
 │   ├── agents/
 │   │   ├── หัวหน้างาน.md    ← orchestrator (pipeline version)
 │   │   ├── แกะ.md           ← worker 1
@@ -57,9 +57,9 @@ your-project/
     └── meeting-2026-06-13.md  ← ไฟล์รายงานประชุมดิบ
 ```
 
-> **Path สำคัญ:** agents ต้องอยู่ใน `.claude/agents/` และ skills ต้องอยู่ใน `.claude/skills/<ชื่อ>/SKILL.md` เท่านั้น
+> **Path สำคัญ:** agents ต้องอยู่ใน `.gemini/agents/` และ skills ต้องอยู่ใน `.gemini/skills/<ชื่อ>/SKILL.md` เท่านั้น
 
-> **CLAUDE.md:** ไม่จำเป็น แต่ถ้าต้องการกำหนด tone หรือกฎกลาง ให้ใส่ที่ root ได้
+> **AGENTS.md:** ไม่จำเป็น แต่ถ้าต้องการกำหนด tone หรือกฎกลาง ให้ใส่ที่ root ได้
 
 ---
 
@@ -178,7 +178,7 @@ description: Orchestrator — รับ path ไฟล์รายงานป�
 
 ## หน้าที่
 
-รับ path ไฟล์ → อ่านไฟล์เองก่อน → dispatch ทีมทีละคนตามลำดับ → รวม output กลับให้ Main Claude
+รับ path ไฟล์ → อ่านไฟล์เองก่อน → dispatch ทีมทีละคนตามลำดับ → รวม output กลับให้ Antigravity
 
 ห้าม synthesize หรือแก้ไข output ของ worker — return ตามที่ได้รับ
 
@@ -251,7 +251,7 @@ Return structured sections ตาม output format ของคุณ
 
 ---
 
-## Output ที่ return กลับ Main Claude
+## Output ที่ return กลับ Antigravity
 
 ```
 === รายงานการประชุม: <ชื่อไฟล์> ===
@@ -307,11 +307,11 @@ description: ใช้เมื่อ user ส่งไฟล์รายงา�
 
 | ไฟล์ | Path | บทบาท |
 |------|------|--------|
-| `SKILL.md` | `.claude/skills/meeting-brief/SKILL.md` | Entry point |
-| `หัวหน้างาน.md` | `.claude/agents/หัวหน้างาน.md` | Orchestrator (pipeline logic) |
-| `แกะ.md` | `.claude/agents/แกะ.md` | Worker 1 |
-| `สรุป.md` | `.claude/agents/สรุป.md` | Worker 2 |
-| `แผน.md` | `.claude/agents/แผน.md` | Worker 3 |
+| `SKILL.md` | `.gemini/skills/meeting-brief/SKILL.md` | Entry point |
+| `หัวหน้างาน.md` | `.gemini/agents/หัวหน้างาน.md` | Orchestrator (pipeline logic) |
+| `แกะ.md` | `.gemini/agents/แกะ.md` | Worker 1 |
+| `สรุป.md` | `.gemini/agents/สรุป.md` | Worker 2 |
+| `แผน.md` | `.gemini/agents/แผน.md` | Worker 3 |
 
 **จำนวนไฟล์ที่ต้องสร้าง: 5 ไฟล์** (เท่ากับ parallel — ต่างกันแค่ logic ใน `หัวหน้างาน.md`)
 

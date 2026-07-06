@@ -9,7 +9,7 @@ import sys
 import subprocess
 import json
 
-VENV_NOTEBOOKLM = "/Users/groupwc/Desktop/Agentic AI/scripts/venv/bin/notebooklm"
+VENV_NOTEBOOKLM = "C:/Users/PC/OneDrive/groupwc/Desktop/agentic-ai/scripts/venv/Scripts/notebooklm.exe"
 
 
 def fail(message: str):

@@ -2,7 +2,7 @@
 
 ระบบเรียนรู้ส่วนตัวแบบ agentic: บอกหัวข้อที่สนใจ → เลือกหัวข้อย่อย → ระบบค้นแหล่งที่น่าเชื่อถือ → สอนแบบถาม-ตอบ → สรุปเก็บไว้ → ติดตามความคืบหน้า
 
-กฎรวมของโปรเจกต์อยู่ที่ [`CLAUDE.md`](./CLAUDE.md)
+กฎรวมของโปรเจกต์อยู่ที่ [`AGENTS.md`](./AGENTS.md)
 
 ## Flow
 
@@ -31,19 +31,19 @@ progress-tracker ──(อัปเดต checklist + ถามหัวข้�
 
 | Agent | Role | ไฟล์ |
 |---|---|---|
-| `topic-planner` | orchestrator | [`.claude/agents/topic-planner.md`](./.claude/agents/topic-planner.md) |
-| `researcher` | worker | [`.claude/agents/researcher.md`](./.claude/agents/researcher.md) |
-| `tutor` | worker | [`.claude/agents/tutor.md`](./.claude/agents/tutor.md) |
-| `learning-summarizer` | worker | [`.claude/agents/learning-summarizer.md`](./.claude/agents/learning-summarizer.md) |
-| `progress-tracker` | worker | [`.claude/agents/progress-tracker.md`](./.claude/agents/progress-tracker.md) |
+| `topic-planner` | orchestrator | [`.gemini/agents/topic-planner.md`](./.gemini/agents/topic-planner.md) |
+| `researcher` | worker | [`.gemini/agents/researcher.md`](./.gemini/agents/researcher.md) |
+| `tutor` | worker | [`.gemini/agents/tutor.md`](./.gemini/agents/tutor.md) |
+| `learning-summarizer` | worker | [`.gemini/agents/learning-summarizer.md`](./.gemini/agents/learning-summarizer.md) |
+| `progress-tracker` | worker | [`.gemini/agents/progress-tracker.md`](./.gemini/agents/progress-tracker.md) |
 
 ## โครงสร้างไฟล์
 
 ```
 Learning/
-  CLAUDE.md
+  AGENTS.md
   README.md
-  .claude/
+  .gemini/
     agents/            ← agent ทั้ง 5 ตัวด้านบน
     notebook-map.md     ← ตาราง หัวข้อหลัก → NotebookLM notebook ID
   output/
