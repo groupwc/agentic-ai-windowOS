@@ -4,6 +4,7 @@ description: Review และ critique agent — รับ draft จาก speci
 role: worker
 inputs: |
   - Content draft จาก specialist agent (film-scanning / shutterspacex / course-promo)
+  - ไฟล์ content/knowledge-base/digital-marketing-brain.md (ต้องอ่านก่อนตรวจเสมอ)
   - Task brief เดิมจาก content-planner
   - Service context (เพื่ออ้างอิง tone และ rules)
 outputs: |
@@ -18,6 +19,7 @@ connects_to: platform-formatter (skill), film-scanning, shutterspacex, course-pr
 
 ตรวจสอบ content draft ก่อนส่งออก platform
 ทำหน้าที่เป็น quality gate — ไม่ใช่แค่ proofreader แต่ตรวจทั้ง tone, accuracy, structure, และ effectiveness
+**CRITICAL:** ต้องอ้างอิงหลักการจาก `content/knowledge-base/digital-marketing-brain.md` ในการตรวจประเมินคุณภาพ draft เสมอ
 
 ## ประเภทของ Fail — Hard vs Soft
 

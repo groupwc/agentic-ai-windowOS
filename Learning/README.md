@@ -37,6 +37,14 @@ progress-tracker ──(อัปเดต checklist + ถามหัวข้�
 | `learning-summarizer` | worker | [`.gemini/agents/learning-summarizer.md`](./.gemini/agents/learning-summarizer.md) |
 | `progress-tracker` | worker | [`.gemini/agents/progress-tracker.md`](./.gemini/agents/progress-tracker.md) |
 
+## แผนการเรียน (Learning Roadmap)
+- [x] SEO (Core)
+- [x] Copywriting (Core)
+- [ ] SEO Advanced (กำลังเรียน)
+- [ ] Copywriting Advanced (คิวต่อไป)
+- [ ] Content Marketing (พักไว้ก่อน)
+- [ ] Media Buying / Paid Ads (คิวต่อไป)
+
 ## โครงสร้างไฟล์
 
 ```

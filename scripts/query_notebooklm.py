@@ -23,7 +23,7 @@ def run_notebooklm(args: list) -> subprocess.CompletedProcess:
     try:
         return subprocess.run(
             [VENV_NOTEBOOKLM, *args],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding="utf-8"
         )
     except FileNotFoundError:
         fail(

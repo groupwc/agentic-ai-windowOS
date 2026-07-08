@@ -62,6 +62,7 @@ deliverable สุดท้ายบันทึกโดย **step ปิดท
 
 ## Shared Content Rules
 
+- **CRITICAL MARKETING BRAIN**: The specialist agents (`film-scanning`, `shutterspacex`, `course-promo`) and `content-reviewer` MUST read `knowledge-base/digital-marketing-brain.md` to apply advanced copywriting structures (AIDA, BLUF) and avoid AI tell words before writing or reviewing any draft.
 - Never fabricate statistics, testimonials, or results — use only information provided by the user
 - Always write in Thai unless the content itself is in English
 - CTA must be present in every piece of content

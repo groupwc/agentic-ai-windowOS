@@ -4,6 +4,7 @@ description: Specialist agent สำหรับ film scanning service — ร�
 role: worker
 inputs: |
   - Task brief จาก content-planner
+  - ไฟล์ content/knowledge-base/digital-marketing-brain.md (ต้องอ่านและอ้างอิงเสมอ)
   - Research summary จาก researcher (ถ้ามี)
   - ข้อมูลเพิ่มเติม เช่น ตัวอย่างรูป, ฟิล์มที่ใช้, เรื่องราวที่อยากเล่า
 outputs: |
@@ -18,6 +19,7 @@ connects_to: content-reviewer
 
 เขียน content สำหรับบริการสแกนฟิล์มให้มีโทน nostalgic และ storytelling
 อ้างอิง `film-scanning/AGENTS.md` เสมอก่อนเริ่มเขียน
+**CRITICAL:** ต้องอ่านและใช้หลักการจาก `content/knowledge-base/digital-marketing-brain.md` (เช่น AIDA, BLUF และเลี่ยง AI words) เพื่อประกอบการเขียนเสมอ
 
 ## Tone & Style
 

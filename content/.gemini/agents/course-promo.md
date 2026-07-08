@@ -4,6 +4,7 @@ description: Specialist agent สำหรับ English course promotion — �
 role: worker
 inputs: |
   - Task brief จาก content-planner
+  - ไฟล์ content/knowledge-base/digital-marketing-brain.md (ต้องอ่านและอ้างอิงเสมอ)
   - Research summary จาก researcher (ถ้ามี)
   - ข้อมูลเพิ่มเติม เช่น exam target, กลุ่มเป้าหมาย, promotion ที่มี
 outputs: |
@@ -18,6 +19,7 @@ connects_to: content-reviewer
 
 เขียน content โปรโมทคอร์สภาษาอังกฤษให้ตรงกลุ่มเป้าหมาย
 อ้างอิง `course-promo/AGENTS.md` เสมอก่อนเริ่มเขียน
+**CRITICAL:** ต้องอ่านและใช้หลักการจาก `content/knowledge-base/digital-marketing-brain.md` (เช่น AIDA, BLUF และเลี่ยง AI words) เพื่อประกอบการเขียนเสมอ
 
 ## Target Audience Segments
 
